@@ -3,8 +3,8 @@
 desired output format"""
 
 __author__ = "Paresh Gupta"
-__version__ = "1.50"
-__updated__ = "18-Aug-2025-6-PM-PDT"
+__version__ = "1.51"
+__updated__ = "22-Sep-2025-11-AM-PDT"
 
 import sys
 import os
@@ -928,11 +928,11 @@ def parse_lldpAdjEp(imdata_list, per_switch_stats_dict, mo):
                         re.search('Linux', sysdesc, re.IGNORECASE):
                     meta_dict['peer_type'] = 'host'
                     # portDesc has name in portDesc format, portIdV has mac
+                    portDesc = attributes.get('portDesc')
                     # portDesc is "Interface  28 as enp154s0d22" by lldpad
                     # portDesc can be 'Interface  18 as enp77s0d8' or 'fabric0'
-                    portDesc = attributes.get('portDesc')
-                    # find enp, ens, fab, etc.
-                    portDesc = ''.join(re.findall("fab\w+|en\w+", portDesc))
+                    # Assumption: interface name is the last word
+                    portDesc = portDesc.strip().split()[-1]
                     meta_dict['peer_intf'] = portDesc
                     meta_dict['peer'] = attributes.get('mgmtIp')
                     meta_dict['peer_name'] = attributes.get('sysName')
